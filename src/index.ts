@@ -128,6 +128,7 @@ function select(id: string)
         if(v.id == id)
         {
             selectedPlugin = v;
+            sel_ind = i;
         }
     });
 
@@ -162,3 +163,17 @@ plugins_types.forEach((t, ind) => {
     elem.contentEditable = "true";
     document.getElementById("sidebar-list")?.appendChild(elem);
 };
+
+(document.getElementById("sub_plg") as HTMLButtonElement).onclick = () => {
+    let items = document.getElementById("sidebar-list")?.children;
+    if(!items) return;
+    for(let i = 0;i < items?.length;i++)
+    {
+        if(i == sel_ind)
+        {
+            items.item(i)?.remove();
+        }
+    }
+    plugin_tl = plugin_tl.splice(sel_ind, 1);
+    select(plugin_tl[0].id);
+}
