@@ -1,5 +1,6 @@
-import Plugin from "./plugin"
-import { jsPsychWebgazerCalibratePlugin, jsPsychWebgazerInitCameraPlugin } from "./base_plugins";
+import Plugin from "./plugin";
+import jsPsychWebgazerInitCameraPlugin from "./camera_init";
+import { jsPsychWebgazerCalibratePlugin } from "./calibrate";
 
 let plugins_types = [jsPsychWebgazerInitCameraPlugin, jsPsychWebgazerCalibratePlugin];
 let plugin_tl: Plugin[] = [];
