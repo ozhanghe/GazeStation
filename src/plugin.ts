@@ -11,7 +11,7 @@ export default class Plugin
         return "";
     }
 
-    setPlaybackTime(time: number)
+    init()
     {
 
     }

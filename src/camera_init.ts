@@ -60,7 +60,7 @@ export default class jsPsychWebgazerInitCameraPlugin extends Plugin
         rend.innerHTML = this.instructions;
     }
 
-    setPlaybackTime(time: number)
+    init()
     {
         let instr_area = document.getElementById(`${jsPsychWebgazerInitCameraPlugin.getStringName()}_instructions`) as HTMLTextAreaElement;
         if(!instr_area)

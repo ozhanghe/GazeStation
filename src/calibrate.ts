@@ -1,10 +1,8 @@
 import Plugin from "./plugin";
 // jsPsychWebgazerCalibrate
 
-export class jsPsychWebgazerCalibratePlugin extends Plugin
+export default class jsPsychWebgazerCalibratePlugin extends Plugin
 {
-    instructions = "";
-    buttonText = "";
     rcp = false;
     ctc = true;
     constructor(rcp: boolean, ctc: boolean)
@@ -89,7 +87,7 @@ export class jsPsychWebgazerCalibratePlugin extends Plugin
         });
     }
 
-    setPlaybackTime(time: number)
+    init()
     {
         let rcp_chk = document.getElementById(`${jsPsychWebgazerCalibratePlugin.getStringName()}_rcp_chk`) as HTMLInputElement;
         if(!rcp_chk)

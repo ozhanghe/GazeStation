@@ -1,8 +1,11 @@
 import Plugin from "./plugin";
 import jsPsychWebgazerInitCameraPlugin from "./camera_init";
-import { jsPsychWebgazerCalibratePlugin } from "./calibrate";
+import jsPsychWebgazerCalibratePlugin from "./calibrate";
+import jsPsychEyetrackingVideoAOIPlugin from "./video_response";
+import jsPsychWebgazerRecalibratePlugin from "./recalibration_auto";
+import jsPsychWebgazerValidatePlugin from "./validation";
 
-let plugins_types = [jsPsychWebgazerInitCameraPlugin, jsPsychWebgazerCalibratePlugin];
+let plugins_types = [jsPsychWebgazerInitCameraPlugin, jsPsychWebgazerCalibratePlugin, jsPsychEyetrackingVideoAOIPlugin, jsPsychWebgazerRecalibratePlugin, jsPsychWebgazerValidatePlugin];
 let plugin_tl: Plugin[] = [];
 let sel_ind = -1;
 let dropdown_type = document.getElementById("properties_type") as HTMLSelectElement;
@@ -27,7 +30,7 @@ function select(id: string)
     if(!vp) return;
     vp.innerHTML = "";
     vp.appendChild((selectedPlugin.constructor as typeof Plugin).newRenderer());
-    selectedPlugin.setPlaybackTime(0);
+    selectedPlugin.init();
 }
 
 plugins_types.forEach((t, ind) => {
