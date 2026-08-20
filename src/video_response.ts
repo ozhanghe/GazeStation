@@ -18,7 +18,7 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
     {
         super();
         this.name = jsPsychEyetrackingVideoAOIPlugin.getStringName();
-        this.id = crypto.randomUUID().toString().replaceAll("-", "_");
+        this.id = "v_"+crypto.randomUUID().toString().replaceAll("-", "_");
     }
 
     static new()
@@ -99,7 +99,7 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
                 autoplay: true,
                 on_finish: (data) => {
                     data.aoi_samples = ${JSON.stringify(this.aois)}
-                };`;
+                }};`;
     }
 
     clear(ctx: CanvasRenderingContext2D, dim_x: number, dim_y: number)

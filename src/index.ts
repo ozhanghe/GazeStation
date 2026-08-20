@@ -68,10 +68,10 @@ plugins_types.forEach((t, ind) => {
 }
 
 (document.getElementById("exp_b") as HTMLButtonElement).onclick = () => {
-    let ids: string[] = [];
+    let id = "";
     let codes = "";
     plugin_tl.forEach((v) => {
-        ids.push(v.id);
+        id += v.id+",";
         codes += v.codegen();
     });
     let html = `
@@ -81,6 +81,11 @@ plugins_types.forEach((t, ind) => {
         <title>My experiment</title>
         <script src="https://unpkg.com/jspsych@8.3.0"></script>
         <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.2.0"></script>
+        <script src="https://webgazer.cs.brown.edu/webgazer.js"></script>
+        <script src="https://unpkg.com/@jspsych/extension-webgazer@1.2.0"></script>
+        <script src="https://unpkg.com/@jspsych/plugin-webgazer-init-camera@2.1.0"></script>
+        <script src="https://unpkg.com/@jspsych/plugin-webgazer-calibrate@2.1.0"></script>
+        <script src="https://unpkg.com/@jspsych/plugin-webgazer-validate@2.1.0"></script>
         <link href="https://unpkg.com/jspsych@8.3.0/css/jspsych.css" rel="stylesheet" type="text/css"/>
     </head>
     <body></body>
@@ -88,7 +93,7 @@ plugins_types.forEach((t, ind) => {
         const jsPsych = initJsPsych();
         ${codes}
 
-        jsPsych.run(${JSON.stringify(ids)});
+        jsPsych.run([${id}]);
     </script>
     </html>
     `;

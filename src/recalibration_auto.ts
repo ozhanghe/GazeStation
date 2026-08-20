@@ -16,7 +16,7 @@ export default class jsPsychWebgazerRecalibratePlugin extends Plugin
         this.message = message;
         this.rcp = rcp;
         this.ctc = ctc;
-        this.id = crypto.randomUUID().toString().replaceAll("-", "_");
+        this.id = "v_"+crypto.randomUUID().toString().replaceAll("-", "_");
     }
 
     static new()

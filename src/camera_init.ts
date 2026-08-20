@@ -9,7 +9,7 @@ export default class jsPsychWebgazerInitCameraPlugin extends Plugin
     {
         super();
         this.instructions = instr;
-        this.id = crypto.randomUUID().toString().replaceAll("-", "_");
+        this.id = "v_"+crypto.randomUUID().toString().replaceAll("-", "_");
     }
 
     static new()

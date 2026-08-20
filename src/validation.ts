@@ -12,7 +12,7 @@ export default class jsPsychWebgazerValidatePlugin extends Plugin
         this.roi = roi;
         this.time = time;
         this.show_results = show_results;
-        this.id = crypto.randomUUID().toString().replaceAll("-", "_");
+        this.id = "v_"+crypto.randomUUID().toString().replaceAll("-", "_");
     }
 
     static new()

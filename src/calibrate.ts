@@ -10,7 +10,7 @@ export default class jsPsychWebgazerCalibratePlugin extends Plugin
         super();
         this.rcp = rcp;
         this.ctc = ctc;
-        this.id = crypto.randomUUID().toString().replaceAll("-", "_");
+        this.id = "v_"+crypto.randomUUID().toString().replaceAll("-", "_");
     }
 
     static new()
@@ -56,7 +56,7 @@ export default class jsPsychWebgazerCalibratePlugin extends Plugin
 
     codegen(): string
     {
-        return `const ${this.id} = {type: jsPsychWebgazerCalibrate, randomize_calibration_order: ${this.rcp}, calibration_mode: ${this.ctc ? 'click' : 'view'}};`;
+        return `const ${this.id} = {type: jsPsychWebgazerCalibrate, randomize_calibration_order: ${this.rcp}, calibration_mode: "${this.ctc ? 'click' : 'view'}"};`;
     }
 
     render()
