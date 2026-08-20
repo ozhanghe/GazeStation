@@ -88,7 +88,18 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
 
     codegen(): string
     {
-        return ``; // TODO: Finish codegen
+        return `const ${this.id} = 
+                {
+                type:  jsPsychVideoKeyboardResponse, 
+                stimulus: ["${this.video_link}"], 
+                choices: "NO_KEYS", 
+                trial_ends_after_video: true, 
+                width: ${this.width}, 
+                height: ${this.height}, 
+                autoplay: true,
+                on_finish: (data) => {
+                    data.aoi_samples = ${JSON.stringify(this.aois)}
+                };`;
     }
 
     clear(ctx: CanvasRenderingContext2D, dim_x: number, dim_y: number)
