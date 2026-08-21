@@ -67,7 +67,7 @@ plugins_types.forEach((t, ind) => {
     select(plugin_tl[0].id);
 }
 
-(document.getElementById("exp_b") as HTMLButtonElement).onclick = () => {
+(document.getElementById("exp_b") as HTMLButtonElement).onclick = async() => {
     let id = "";
     let codes = "";
     plugin_tl.forEach((v) => {
@@ -80,7 +80,8 @@ plugins_types.forEach((t, ind) => {
     <head>
         <title>My experiment</title>
         <script src="https://unpkg.com/jspsych@8.3.0"></script>
-        <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.2.0"></script>
+        <script src="https://unpkg.com/@jspsych/plugin-video-keyboard-response@2.2.0"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
         <script src="https://webgazer.cs.brown.edu/webgazer.js"></script>
         <script src="https://unpkg.com/@jspsych/extension-webgazer@1.2.0"></script>
         <script src="https://unpkg.com/@jspsych/plugin-webgazer-init-camera@2.1.0"></script>
@@ -90,7 +91,10 @@ plugins_types.forEach((t, ind) => {
     </head>
     <body></body>
     <script>
-        const jsPsych = initJsPsych();
+        webgazer.setTracker("TFFacemesh");
+        const jsPsych = initJsPsych({
+            extensions: [{type: jsPsychExtensionWebgazer}]
+        });
         ${codes}
 
         jsPsych.run([${id}]);
@@ -98,7 +102,14 @@ plugins_types.forEach((t, ind) => {
     </html>
     `;
 
-    let blob = new Blob([html], {type: "text/html;charset=utf-8"});
+    let rewritten = await fetch("http://localhost:3001/rewrite", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({code: html, groundTruth: JSON.stringify(plugin_tl)}),
+    });
+    let codeData = await rewritten.json();
+
+    let blob = new Blob([codeData.code], {type: "text/html;charset=utf-8"});
     let ln = document.createElement("a");
     let url = URL.createObjectURL(blob);
     

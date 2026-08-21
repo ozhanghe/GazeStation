@@ -28,6 +28,7 @@
   "dependencies": {
     "@tailwindcss/cli": "^4.3.3",
     "axios": "^1.19.0",
+    "dotenv-webpack": "^9.0.0",
     "lit": "^3.3.3",
     "tailwindcss": "^4.3.3"
   }
