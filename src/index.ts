@@ -101,7 +101,10 @@ plugins_types.forEach((t, ind) => {
     <script>
         webgazer.setTracker("TFFacemesh");
         const jsPsych = initJsPsych({
-            extensions: [{type: jsPsychExtensionWebgazer}]
+            extensions: [{type: jsPsychExtensionWebgazer}],
+            on_finish: () => {
+                jsPsych.data.get().localSave("csv", "experiment_data.csv");
+            }
         });
         ${codes}
 
