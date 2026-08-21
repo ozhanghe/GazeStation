@@ -2,12 +2,14 @@ require("dotenv").config();
 const express = require("express");
 const Anthropic = require("@anthropic-ai/sdk");
 
-const PORT = 3000;
+const PORT = 3001;
 const API_KEY = process.env.ANTHROPIC_API_KEY;
-
 const client = new Anthropic({apiKey: API_KEY});
 
 const app = express();
+const cors = require("cors");
+app.use(cors());
+app.use(express.json({limit: "10mb"}));
 app.post("/rewrite", async (req, res) => {
     try
     {
@@ -19,15 +21,16 @@ app.post("/rewrite", async (req, res) => {
             messages: [
                 {
                     role: "user",
-                    content: `Ground truth data per plugin for reference: \`\`\`${data.groundTruth}\`\`\` .Add clear comments to this code and beautify it without changing its logic:\n\n${data.code}`,
+                    content: `Ground truth data per plugin for reference: \`\`\`${data.groundTruth}\`\`\`. Add clear comments to this code and beautify it without changing its logic:\n\n${data.code}`,
                 },
             ]
         });
-        res.json({code: msg.content[0].text});
+        res.json({code: msg.content[0].text.replace(/```(?:[\w-]*)\n([\s\S]*?)\n```/g, "$1").trim()});
     }
-    catch
+    catch(err)
     {
-        res.status(500);
+        console.error(err);
+        res.status(500).json({error: "Failed"});
     }
 });
 

@@ -79,7 +79,7 @@ export default class jsPsychWebgazerRecalibratePlugin extends Plugin
         let cond = `${this.id}`;
         return `const ${validate} = {type: jsPsychWebgazerValidate, roi_radius: ${this.roi}, data: {task: "validate"}};
                 const ${msg} = {type: jsPsychHtmlButtonResponse, stimulus: \`${this.message.replaceAll("`", "\\`")}\`, choices: ["Continue"]};
-                const ${recal} = {type: jsPsychWebgazerCalibrate, randomize_calibration_order: ${this.rcp}, calibration_mode: ${this.ctc ? "click" : "view"}};
+                const ${recal} = {type: jsPsychWebgazerCalibrate, randomize_calibration_order: ${this.rcp}, calibration_mode: ${this.ctc ? `"click"` : `"view"`}};
                 const ${cond} =
                 {
                     timeline: [${msg}, ${recal}, ${validate}],

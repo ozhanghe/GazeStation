@@ -9,6 +9,17 @@ let plugins_types = [jsPsychWebgazerInitCameraPlugin, jsPsychWebgazerCalibratePl
 let plugin_tl: Plugin[] = [];
 let sel_ind = -1;
 let dropdown_type = document.getElementById("properties_type") as HTMLSelectElement;
+let plugin_header = 
+`
+<script src="https://unpkg.com/@jspsych/plugin-webgazer-init-camera@2.1.0"></script>
+<script src="https://unpkg.com/@jspsych/plugin-webgazer-calibrate@2.1.0"></script>
+<script src="https://unpkg.com/@jspsych/plugin-webgazer-validate@2.1.0"></script>
+<script src="https://unpkg.com/@jspsych/plugin-video-keyboard-response@2.2.0"></script>
+<script src="https://unpkg.com/@jspsych/plugin-html-button-response@2.1.0"></script>
+`;
+
+let api_endpoint = "http://localhost:3001";
+
 function select(id: string)
 {
     let selectedPlugin: Plugin = new Plugin();
@@ -80,13 +91,10 @@ plugins_types.forEach((t, ind) => {
     <head>
         <title>My experiment</title>
         <script src="https://unpkg.com/jspsych@8.3.0"></script>
-        <script src="https://unpkg.com/@jspsych/plugin-video-keyboard-response@2.2.0"></script>
         <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
         <script src="https://webgazer.cs.brown.edu/webgazer.js"></script>
         <script src="https://unpkg.com/@jspsych/extension-webgazer@1.2.0"></script>
-        <script src="https://unpkg.com/@jspsych/plugin-webgazer-init-camera@2.1.0"></script>
-        <script src="https://unpkg.com/@jspsych/plugin-webgazer-calibrate@2.1.0"></script>
-        <script src="https://unpkg.com/@jspsych/plugin-webgazer-validate@2.1.0"></script>
+        ${plugin_header}
         <link href="https://unpkg.com/jspsych@8.3.0/css/jspsych.css" rel="stylesheet" type="text/css"/>
     </head>
     <body></body>
@@ -102,7 +110,7 @@ plugins_types.forEach((t, ind) => {
     </html>
     `;
 
-    let rewritten = await fetch("http://localhost:3001/rewrite", {
+    let rewritten = await fetch(`${api_endpoint}/rewrite`, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({code: html, groundTruth: JSON.stringify(plugin_tl)}),
