@@ -103,7 +103,7 @@ plugins_types.forEach((t, ind) => {
         const jsPsych = initJsPsych({
             extensions: [{type: jsPsychExtensionWebgazer}],
             on_finish: () => {
-                jsPsych.data.get().localSave("csv", "experiment_data.csv");
+                jsPsych.data.get().localSave("json", "experiment_data.json");
             }
         });
         ${codes}
