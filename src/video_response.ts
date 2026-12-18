@@ -29,7 +29,9 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
     static newRenderer(): HTMLElement
     {
         let cont = document.createElement("div") as HTMLDivElement;
-        cont.className = "position-relative w-100 h-100";
+        cont.className = "position-relative";
+        cont.style.width = "800px";
+        cont.style.height = "450px";
         let elem = document.createElement("video") as HTMLVideoElement;
         elem.width = 800;
         elem.height = 450;
@@ -37,7 +39,7 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
         elem.className = "position-absolute";
         elem.src = "https://videos.pexels.com/video-files/31725306/13517193_3840_2160_30fps.mp4";
         elem.id = jsPsychEyetrackingVideoAOIPlugin.getStringName()+"_vid";
-        elem.controls = true;
+        elem.controls = false;
         let overlay = document.createElement("canvas") as HTMLCanvasElement;
         overlay.style = "top: 0; left: 0;"
         overlay.width = 800;
@@ -46,7 +48,22 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
         overlay.id = jsPsychEyetrackingVideoAOIPlugin.getStringName()+"_overlay";
         cont.appendChild(elem);
         cont.appendChild(overlay);
-        return cont;
+        let wrapper = document.createElement("div");
+        wrapper.style.width = "800px";
+        let btn = document.createElement("button");
+        btn.className = "btn btn-sm btn-secondary";
+        btn.style.marginTop = "4px";
+        btn.id = jsPsychEyetrackingVideoAOIPlugin.getStringName()+"_play";
+        btn.textContent = "Play";
+        let resetBtn = document.createElement("button");
+        resetBtn.className = "btn btn-sm btn-secondary";
+        resetBtn.style.marginTop = "4px";
+        resetBtn.style.marginLeft = "4px";
+        resetBtn.id = jsPsychEyetrackingVideoAOIPlugin.getStringName()+"_reset";
+        resetBtn.textContent = "Set to 0";
+
+        wrapper.append(cont, btn, resetBtn);
+        return wrapper;
     }
 
     static getStringName(): string
@@ -262,6 +279,27 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
         }
         vid.ontimeupdate = (e) => {
             this.render(drawnCtx, vid.currentTime);
+        };
+
+        let playBtn = document.getElementById(this.name + "_play") as HTMLButtonElement;
+        if(!playBtn)
+        {
+            return;
+        }
+        playBtn.onclick = () => {
+            if (vid.paused) vid.play();
+            else vid.pause();
+        };
+        vid.onplay = () => { playBtn.textContent = "Pause"; };
+        vid.onpause = () => { playBtn.textContent = "Play"; };
+
+        let resetBtn = document.getElementById(this.name + "_reset") as HTMLButtonElement | null;
+        if(!resetBtn)
+        {
+            return;
+        }
+        resetBtn.onclick = () => {
+            vid.currentTime = 0;
         };
 
         renderer.onclick = (e) => {

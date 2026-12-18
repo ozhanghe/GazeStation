@@ -127,7 +127,11 @@ plugins_types.forEach((t, ind) => {
         } 
     };
 
-    if(findSyntaxError(codes)) alert("Generated code has errors! Export Canceled!")
+    if(findSyntaxError(codes))
+    {
+        alert("Generated code has errors! Export Canceled!");
+        return;
+    }
     let finalHtml = html;
 
     try
