@@ -59,7 +59,7 @@ export default class jsPsychWebgazerValidatePlugin extends Plugin
 
     codegen(): string
     {
-        return `const ${this.id} = {type: jsPsychWebgazerValidate, roi_radius: ${this.roi}, validation_duration: ${this.time}, show_validation_data: ${this.show_results}, data: {task: "validate"};`;
+        return `const ${this.id} = {type: jsPsychWebgazerValidate, roi_radius: ${this.roi}, validation_duration: ${this.time}, show_validation_data: ${this.show_results}, data: {task: "validate"}};`;
     }
 
     render()

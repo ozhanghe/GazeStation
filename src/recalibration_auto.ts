@@ -73,26 +73,24 @@ export default class jsPsychWebgazerRecalibratePlugin extends Plugin
 
     codegen(): string
     {
-        let validate = `${this.id}_validate`;
-        let recal = `${this.id}_recalibrate`;
-        let msg = `${this.id}_message`;
-        let cond = `${this.id}`;
+        const validate = `${this.id}_validate`;
+        const recal = `${this.id}_recalibrate`;
+        const msg = `${this.id}_message`;
+        const cond = `${this.id}_cond`;
+
         return `const ${validate} = {type: jsPsychWebgazerValidate, roi_radius: ${this.roi}, data: {task: "validate"}};
-                const ${msg} = {type: jsPsychHtmlButtonResponse, stimulus: \`${this.message.replaceAll("`", "\\`")}\`, choices: ["Continue"]};
-                const ${recal} = {type: jsPsychWebgazerCalibrate, randomize_calibration_order: ${this.rcp}, calibration_mode: ${this.ctc ? `"click"` : `"view"`}};
-                const ${cond} =
-                {
-                    timeline: [${msg}, ${recal}, ${validate}],
-                    conditional_function: () => {
-                        const last = jsPsych.data.get().filter({task: "validate"}).last(1).values()[0];
-                        if(!last)
-                        {
-                            return false;
-                        }
-                        return last.percent_in_roi.reduce((a, b) => {return a + b;}, 0)/last.percent_in_roi.length < ${this.threshold};
-                    }
-                };
-                const ${this.id} = {timeline: [${validate}, ${cond}]};`;
+            const ${msg} = {type: jsPsychHtmlButtonResponse, stimulus: ${JSON.stringify(this.message)}, choices: ["Continue"]};
+            const ${recal} = {type: jsPsychWebgazerCalibrate, randomize_calibration_order: ${this.rcp}, calibration_mode: ${JSON.stringify(this.ctc ? "click" : "view")}};
+            const ${cond} = {
+                timeline: [${msg}, ${recal}, ${validate}],
+                conditional_function: () => {
+                    const last = jsPsych.data.get().filter({task: "validate"}).last(1).values()[0];
+                    if (!last) return false;
+                    const avg = last.percent_in_roi.reduce((a, b) => a + b, 0) / last.percent_in_roi.length;
+                    return avg < ${this.threshold};
+                }
+            };
+            const ${this.id} = {timeline: [${validate}, ${cond}]};`;
     }
 
     render()

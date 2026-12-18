@@ -18,7 +18,7 @@ let plugin_header =
 <script src="https://unpkg.com/@jspsych/plugin-html-button-response@2.1.0"></script>
 `;
 
-let api_endpoint = "http://localhost:3001";
+const api_endpoint = process.env.API_ENDPOINT ?? "http://localhost:3001";
 
 function select(id: string)
 {
@@ -54,6 +54,7 @@ plugins_types.forEach((t, ind) => {
 (document.getElementById("add_plg") as HTMLButtonElement).onclick = () => {
     let plugin = plugins_types[0].new();
     plugin_tl.push(plugin);
+    select(plugin.id);
     let elem = document.createElement("li");
     elem.innerText = "New Plugin";
     elem.id = "list_"+plugin.id;
@@ -75,7 +76,12 @@ plugins_types.forEach((t, ind) => {
         }
     }
     plugin_tl.splice(sel_ind, 1);
-    select(plugin_tl[0].id);
+    sel_ind = -1;
+    if(plugin_tl.length > 0)
+        select(plugin_tl[0].id);
+    else
+        document.getElementById("custom_properties_container")!.innerHTML = "";
+        document.getElementById("custom_viewport_container")!.innerHTML = "";
 }
 
 (document.getElementById("exp_b") as HTMLButtonElement).onclick = async() => {
@@ -136,6 +142,7 @@ plugins_types.forEach((t, ind) => {
 }
 
 dropdown_type.onchange = () => {
+    if (sel_ind < 0 || sel_ind >= plugin_tl.length) return;
     let t = plugins_types[0];
     let item = document.getElementById("list_"+plugin_tl[sel_ind].id);
     if(!item) return;

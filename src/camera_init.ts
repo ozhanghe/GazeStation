@@ -4,7 +4,7 @@ import Plugin from "./plugin";
 export default class jsPsychWebgazerInitCameraPlugin extends Plugin
 {
     instructions = "";
-    buttonText = "";
+    buttonText = "Continue";
     constructor(instr: string)
     {
         super();
@@ -47,7 +47,7 @@ export default class jsPsychWebgazerInitCameraPlugin extends Plugin
 
     codegen(): string
     {
-        return `const ${this.id} = {type: jsPsychWebgazerInitCamera, instructions: \`${this.instructions.replaceAll("`", "\\`")}\`, button_text: \`${this.buttonText.replaceAll("`", "\\`")}\`};`;
+        return `const ${this.id} = {type: jsPsychWebgazerInitCamera, instructions: ${JSON.stringify(this.instructions)}, button_text: ${JSON.stringify(this.buttonText)}};`;
     }
 
     render()

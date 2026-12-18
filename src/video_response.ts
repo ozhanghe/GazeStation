@@ -41,7 +41,7 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
         let overlay = document.createElement("canvas") as HTMLCanvasElement;
         overlay.style = "top: 0; left: 0;"
         overlay.width = 800;
-        overlay.height = 400;
+        overlay.height = 450;
         overlay.className = "position-absolute";
         overlay.id = jsPsychEyetrackingVideoAOIPlugin.getStringName()+"_overlay";
         cont.appendChild(elem);
@@ -88,18 +88,21 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
 
     codegen(): string
     {
-        return `const ${this.id} = 
-                {
-                type:  jsPsychVideoKeyboardResponse, 
-                stimulus: ["${this.video_link}"], 
-                choices: "NO_KEYS", 
-                trial_ends_after_video: true, 
-                width: ${this.width}, 
-                height: ${this.height}, 
-                autoplay: true,
-                on_finish: (data) => {
-                    data.aoi_samples = ${JSON.stringify(this.aois)}
-                }};`;
+        const sx = this.width/800;
+        const sy = this.height/450;
+        const aois = this.aois.filter(a => a.length > 0).map(a => a.map(([x, y, t]) => [Math.round(x*sx), Math.round(y*sy), Math.round(t*1000)]));
+
+        return `const ${this.id} = {
+            type: jsPsychVideoKeyboardResponse,
+            stimulus: [${JSON.stringify(this.video_link)}],
+            choices: "NO_KEYS",
+            trial_ends_after_video: true,
+            width: ${this.width},
+            height: ${this.height},
+            autoplay: true,
+            extensions: [{type: jsPsychExtensionWebgazer, params: {targets: ["#jspsych-video-keyboard-response-stimulus"]}}],
+            data: {task: "video_aoi", aoi_samples: ${JSON.stringify(aois)}}
+        };`;
     }
 
     clear(ctx: CanvasRenderingContext2D, dim_x: number, dim_y: number)
@@ -123,7 +126,6 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
 
     drawLine(ctx: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number)
     {
-        console.log("drawn");
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
@@ -185,9 +187,7 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
             if(this.aois[i].length > 0) this.drawPoint(ctx, this.aois[i][0][0], this.aois[i][0][1]);
             for(let j = 1;j < this.aois[i].length;j++)
             {
-                console.log("made it");
                 this.drawPoint(ctx, this.aois[i][j][0], this.aois[i][j][1]);
-                console.log("drawing line");
                 this.drawLine(ctx, this.aois[i][j][0], this.aois[i][j][1], this.aois[i][j-1][0], this.aois[i][j-1][1]);
             }
         }
@@ -217,7 +217,7 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
             return;
         }
         width_input.oninput = () => {
-            this.width = parseInt(width_input.value);
+            this.width = parseInt(width_input.value) || 1920;
         };
 
         let height_input = document.getElementById(`${this.name}_height`) as HTMLInputElement;
@@ -244,7 +244,7 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
             return;
         }
         sim_aoi_input.oninput = () => {
-            this.simul_ind = parseInt(sim_aoi_input.value);
+            this.simul_ind = parseInt(sim_aoi_input.value) || 0;
         };
 
         let renderer = document.getElementById(this.name+"_overlay") as HTMLCanvasElement;
@@ -267,7 +267,6 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
         };
 
         renderer.onclick = (e) => {
-            console.log("hello");
             if(e.shiftKey)
             {
                 this.aois.push([[e.offsetX, e.offsetY, vid.currentTime]]);
