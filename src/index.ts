@@ -66,23 +66,20 @@ plugins_types.forEach((t, ind) => {
 };
 
 (document.getElementById("sub_plg") as HTMLButtonElement).onclick = () => {
-    let items = document.getElementById("sidebar-list")?.children;
-    if(!items) return;
-    for(let i = 0;i < items?.length;i++)
-    {
-        if(i == sel_ind)
-        {
-            items.item(i)?.remove();
-        }
-    }
+    if (sel_ind < 0 || sel_ind >= plugin_tl.length) return;
+    document.getElementById("list_" + plugin_tl[sel_ind].id)?.remove();
     plugin_tl.splice(sel_ind, 1);
     sel_ind = -1;
-    if(plugin_tl.length > 0)
+    if (plugin_tl.length > 0)
+    {
         select(plugin_tl[0].id);
+    }
     else
+    {
         document.getElementById("custom_properties_container")!.innerHTML = "";
         document.getElementById("custom_viewport_container")!.innerHTML = "";
-}
+    }
+};
 
 (document.getElementById("exp_b") as HTMLButtonElement).onclick = async() => {
     let id = "";
@@ -118,15 +115,46 @@ plugins_types.forEach((t, ind) => {
     </script>
     </html>
     `;
+    const findSyntaxError = (code: string): string | null => {
+        try
+        {
+            new Function(code);
+            return null;
+        }
+        catch(e)
+        { 
+            return (e as Error).message;
+        } 
+    };
 
-    let rewritten = await fetch(`${api_endpoint}/rewrite`, {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({code: html, groundTruth: JSON.stringify(plugin_tl)}),
-    });
-    let codeData = await rewritten.json();
+    if(findSyntaxError(codes)) alert("Generated code has errors! Export Canceled!")
+    let finalHtml = html;
 
-    let blob = new Blob([codeData.code], {type: "text/html;charset=utf-8"});
+    try
+    {
+        let rewritten = await fetch(`${api_endpoint}/rewrite`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({code: html, groundTruth: JSON.stringify(plugin_tl)}),
+        });
+        let codeData = await rewritten.json();
+        const scripts = [...String(codeData.code).matchAll(/<script>([\s\S]*?)<\/script>/g)];
+        const lastScript = scripts[scripts.length-1][1] ?? "";
+        if (lastScript && !findSyntaxError(lastScript))
+        {
+            finalHtml = codeData.code;
+        }
+        else
+        {
+            console.error("Syntax error during AI format... reverting to autogen code");
+        }
+    }
+    catch(e)
+    {
+        console.error("Error during AI codegen: "+e);
+    }
+
+    let blob = new Blob([finalHtml], {type: "text/html;charset=utf-8"});
     let ln = document.createElement("a");
     let url = URL.createObjectURL(blob);
     

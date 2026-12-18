@@ -143,7 +143,7 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
 
     aoiAtTime(time: number, ctx: CanvasRenderingContext2D)
     {
-        if(this.aois[this.simul_ind].length == 0) return [0, 0];
+        if (!this.aois[this.simul_ind] || this.aois[this.simul_ind].length == 0) return [0, 0];
         let ind = 0;
         for(;ind < this.aois[this.simul_ind].length;ind++)
         {
@@ -175,15 +175,13 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
 
     render(ctx: CanvasRenderingContext2D, currentTime: number)
     {
-        this.clear(ctx, 800, 400);
-        console.log(this.aois.length);
+        this.clear(ctx, 800, 450);
         for(let i = 0;i < this.aois.length;i++)
         {
             let col = this.colors[i%this.colors.length];
             ctx.fillStyle = col;
             ctx.strokeStyle = col; 
             ctx.strokeStyle = col;
-            console.log(i+": "+this.aois[i].length);
             if(this.aois[i].length > 0) this.drawPoint(ctx, this.aois[i][0][0], this.aois[i][0][1]);
             for(let j = 1;j < this.aois[i].length;j++)
             {
@@ -226,7 +224,7 @@ export default class jsPsychEyetrackingVideoAOIPlugin extends Plugin
             return;
         }
         height_input.oninput = () => {
-            this.height = parseInt(height_input.value);
+            this.height = parseInt(height_input.value) || 1080;
         };
         
         let sim_err_chk = document.getElementById(`${this.name}_sim_err_chk`) as HTMLInputElement;
