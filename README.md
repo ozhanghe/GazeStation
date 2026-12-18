@@ -12,7 +12,7 @@ A system lowering the barrier of entry to building high-level eye-tracking studi
 ## Running
 
 ```
-npm run install
+npm install
 npm run serve
 ```
 Optional AI codegen server:
